@@ -1,6 +1,8 @@
 # Top Journal Manuscript Skill
 
-![Top Journal Manuscript Skill logo](assets/skill-icon.png)
+<p align="center">
+  <img src="assets/skill-icon.png" alt="Top Journal Manuscript Skill logo" width="220">
+</p>
 
 This repository is a **Codex skill** for planning, drafting, revising, and quality-checking research manuscripts aimed at top journals.
 

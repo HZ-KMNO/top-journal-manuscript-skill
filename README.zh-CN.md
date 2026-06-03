@@ -1,6 +1,8 @@
 # 顶刊论文写作 Skill
 
-![顶刊论文写作 Skill 标志](assets/skill-icon.png)
+<p align="center">
+  <img src="assets/skill-icon.png" alt="顶刊论文写作 Skill 标志" width="220">
+</p>
 
 这是一个 **Codex skill**，用于帮助研究者规划、撰写、修改和质控面向顶级期刊的科研论文。
 
