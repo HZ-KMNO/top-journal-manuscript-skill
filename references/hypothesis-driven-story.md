@@ -24,6 +24,28 @@ Ask:
 - What changes if readers believe this paper?
 - Which claims are only speculative and must be labeled as such?
 
+## One-Page Paper Design
+
+Before drafting sections, fill this in:
+
+```text
+Working title:
+Target journal/tier:
+Audience:
+Field assumption:
+Unresolved gap:
+Trigger observation:
+Hypothesis:
+Decisive evidence:
+Mechanism:
+Scope/generalization:
+Main limitation:
+Why now:
+One-sentence central claim:
+```
+
+If any line is vague, fix it before writing polished prose.
+
 ## Central Claim Test
 
 The central claim should be:
@@ -77,6 +99,53 @@ system/process description -> metrics -> Results and Discussion -> Conclusion ->
 
 Write one complete rough draft before over-polishing local paragraphs. A complete draft exposes story gaps better than a perfect first page.
 
+## Abstract Protocol
+
+Use six moves:
+
+1. Name the field problem.
+2. Identify the unresolved gap.
+3. State the approach or decisive test.
+4. Report the key finding.
+5. Explain the mechanism or interpretation.
+6. State the implication and boundary.
+
+Bad Abstract symptoms:
+
+- It lists methods before the question is clear.
+- It says "significant" without saying what changed.
+- It uses "first" without literature verification.
+- It ends with a generic application claim.
+
+## Results Protocol
+
+For each Results subsection, require:
+
+```text
+Subsection claim:
+Question answered:
+Evidence shown:
+Figure panel:
+Control or comparison:
+Interpretation:
+Link to next subsection:
+```
+
+If the subsection cannot be expressed as a claim, it is probably a method description or supplementary result.
+
+## Discussion Protocol
+
+Use the first Discussion paragraph to state the answer to the paper's central question. Use later paragraphs to place it in the field.
+
+Recommended sequence:
+
+1. Main finding in restrained form.
+2. Mechanism or explanatory model.
+3. Comparison with existing work.
+4. Generality and boundary.
+5. Implication.
+6. Limitation and next test.
+
 ## Introduction Ending
 
 Use the final Introduction paragraphs to do four jobs:
@@ -97,3 +166,11 @@ Question -> experiment/analysis -> result -> interpretation -> next question
 ```
 
 If a result does not support the central claim, move it to supplementary material, use it as a control, or remove it.
+
+## Story Failure Modes
+
+- The paper has several results but no central question.
+- The title and Abstract imply a broader claim than the Results support.
+- The Introduction promises a mechanism but Results only show association.
+- The Discussion introduces applications that were never tested.
+- The most decisive result is hidden in a later figure or supplement.

@@ -10,6 +10,8 @@ Major revisions include:
 2. [MAJOR CHANGE 2]
 3. [MAJOR CHANGE 3]
 
+We have also narrowed [CLAIM] to [SAFER CLAIM] to match the tested conditions and added [LIMITATION OR FUTURE WORK] where appropriate.
+
 Below we provide point-by-point responses. Reviewer comments are shown first, followed by our responses and the changes made.
 
 ## Reviewer 1
@@ -26,6 +28,13 @@ We thank the reviewer for [SPECIFIC POINT]. [ANSWER WITH EVIDENCE OR CLARIFICATI
 
 We have [ADDED/REVISED/CLARIFIED] [LOCATION].
 
+### Claim-Evidence Note
+
+Original claim:
+Revised claim:
+Evidence added or cited:
+Remaining limitation:
+
 ## Reviewer 2
 
 ### Comment 1
@@ -36,5 +45,4 @@ We have [ADDED/REVISED/CLARIFIED] [LOCATION].
 
 
 ### Change Made
-
 

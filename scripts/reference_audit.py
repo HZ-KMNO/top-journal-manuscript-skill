@@ -18,8 +18,8 @@ import sys
 PATTERNS = {
     "placeholder": r"\b(TODO|TBD|REF|CITATION NEEDED|ADD CITATION|citation needed)\b|\?\?\?",
     "priority_claim": r"\b(first|novel|unprecedented|for the first time)\b",
-    "broad_claim": r"\b(all|universal|always|never|general|robust|widely)\b",
-    "citation_like": r"\[[0-9, -]+\]|\([A-Z][A-Za-z-]+(?: et al\.)?,? \d{4}\)",
+    "broad_claim": r"\b(all|universal|always|never|general|generalizable|robust|widely)\b",
+    "citation_like": r"\[(?:\d+(?:\s*[-,]\s*\d+)*)\]|\([A-Z][A-Za-z-]+(?: et al\.)?,? \d{4}\)",
     "doi_like": r"\b10\.\d{4,9}/[-._;()/:A-Z0-9]+\b",
 }
 

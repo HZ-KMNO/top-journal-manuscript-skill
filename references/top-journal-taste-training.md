@@ -36,6 +36,49 @@ Classify the paper into one or more novelty classes:
 
 If none apply, the project may still be publishable, but likely not as a top-journal story.
 
+## Editorial Gate Model
+
+Model the first editorial screen as four gates:
+
+1. **Fit**: Does the manuscript belong to this journal's audience?
+2. **Claim**: Is the main claim understandable in one sentence?
+3. **Evidence**: Is there at least one decisive result that makes the claim believable?
+4. **Stakes**: Would readers outside the immediate method or organism care?
+
+If a project fails gate 1, suggest a better journal tier or audience. If it fails gate 2, fix the story before polishing. If it fails gate 3, recommend evidence. If it fails gate 4, narrow the target journal or broaden the implication with support.
+
+## Journal Fit Matrix
+
+Use this matrix for target selection:
+
+```text
+Journal/tier | Audience | Typical novelty | Evidence bar | Figure expectations | Likely desk-reject reason | Fit score
+```
+
+Scoring guide:
+
+- 5: Direct fit; paper speaks to the journal's core audience and meets a recognizable novelty class.
+- 4: Plausible fit; one weakness needs strengthening.
+- 3: Risky fit; good science but audience or evidence may be too narrow.
+- 2: Poor fit; specialty journal likely better.
+- 1: Mismatch; target journal criteria do not match the manuscript.
+
+## Top-Journal vs Good Specialty Journal
+
+Use this distinction:
+
+```text
+Good specialty paper: solves a real problem for a defined community.
+Top-journal paper: changes how a broader community thinks, measures, models, or acts.
+```
+
+Ask:
+
+- Would someone outside the subfield cite this for the idea, not just the method?
+- Does the paper challenge an assumption or open a path?
+- Is there a figure or result that can be remembered?
+- Is the contribution transferable?
+
 ## Taste Exercises
 
 Use these exercises to train judgment:
@@ -63,3 +106,23 @@ Highest-leverage next move:
 ```
 
 Be candid. Language polishing cannot compensate for an unclear contribution or missing evidence.
+
+## Red-Team Exercise
+
+Before recommending a top-journal submission, write the strongest possible rejection rationale:
+
+```text
+The manuscript is interesting, but it is not suitable for this journal because...
+```
+
+Then classify the rejection:
+
+- not broad enough
+- not novel enough
+- evidence not decisive
+- mechanism missing
+- too incremental
+- figures do not reveal the claim
+- journal mismatch
+
+Only after this red-team pass should the agent propose a submission strategy.

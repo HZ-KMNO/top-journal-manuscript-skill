@@ -4,26 +4,74 @@
   <img src="assets/skill-icon.png" alt="顶刊论文写作 Skill 标志" width="220">
 </p>
 
-这是一个 **Codex skill**，用于帮助研究者规划、撰写、修改和质控面向顶级期刊的科研论文。
+这是一个面向 **AI agents** 的科研论文 skill，用于规划、撰写、修改和质控面向顶级期刊与领域旗舰期刊的 manuscript。
 
-它不是普通的英文润色工具，而是一个“论文策略编辑 + 顶刊质控器”。它关注的是论文是否有清晰的中心贡献、是否具备足够证据、是否适合目标期刊、图是否能快速传达核心发现、审稿回复是否能让 editor 看见关键价值。
+它可以被任何能读取 Markdown 指令的 AI agent 使用，同时也保留了 OpenAI/Codex 兼容的元数据、可复用模板和轻量审查脚本。
 
 英文文档见 [README.md](README.md)。
 
+## 为什么需要这个 Skill
+
+很多论文助手只会润色句子。润色当然有用，但顶刊论文通常不是死在语言上，而是死在更前面的地方：中心 claim 不清楚、novelty 类型模糊、证据链不够、图太拥挤、最强结果没有被放到前台，或者审稿回复没有让 editor 看见关键信号。
+
+`top-journal-manuscript` 旨在让 AI agent 更像一个有经验的论文策略编辑：
+
+- 找出一篇论文真正的一句话中心 claim
+- 判断 novelty class 和目标期刊适配度
+- 建立 claim-evidence matrix
+- 识别 overclaim、缺失 control、证据不足和应用推断过度
+- 规划 Abstract、Introduction、Results、Discussion、Methods、图、cover letter 和 reviewer response
+- 通过对照已发表论文与期刊标准训练“顶刊鉴赏力”
+
+## 支持哪些 AI Agents
+
+这个仓库不是只面向单一产品。
+
+可以用于：
+
+- OpenAI/Codex 兼容的 skill 系统
+- 能读取仓库说明的本地 coding agents
+- 科研写作 agents
+- 自定义 LLM agents
+- 人工 prompt 工作流，也就是让任意 AI 模型先读 `SKILL.md`
+
+对于通用 AI agents，先读 [AGENTS.md](AGENTS.md) 和 [SKILL.md](SKILL.md)。对于 OpenAI/Codex 兼容环境，[agents/openai.yaml](agents/openai.yaml) 只是可选 UI 元数据。
+
 ## 这个 Skill 能做什么
 
-`top-journal-manuscript` 可以帮助 Codex 在以下任务中表现得更像一个有经验的论文总编：
+### 论文策略
 
-- 判断一个 idea、实验结果或初稿是否有冲击顶刊的潜力。
-- 把零散结果组织成 hypothesis-driven 的论文故事。
-- 明确 central claim、novelty class 和 claim-evidence matrix。
-- 规划 Abstract、Introduction、Results、Discussion、Methods、图、cover letter 和 reviewer response。
-- 检查 claim 是否过度、证据是否不足、generalization 是否站得住。
-- 审核图的逻辑、主次、颜色、留白、caption 和综合期刊可读性。
-- 通过阅读目标期刊论文训练“顶刊鉴赏力”。
-- 帮助起草和修改 point-by-point reviewer response。
+- 判断一个 idea、初步结果或草稿是否有顶刊潜力。
+- 把异常现象、初步发现或零散实验变成 hypothesis-driven 的论文故事。
+- 区分“领域级贡献”和“窄技术改进”。
+- 在投稿前找出最强拒稿理由。
 
-它适用于 Nature 系列、Science 系列、Cell 系列、PRL 类高选择性学科期刊，以及其他领域顶级期刊的投稿准备。
+### 写作与结构
+
+- 设计从问题到意义的论文 arc。
+- 起草和修改 title、abstract、introduction、results、discussion、methods、figure captions、cover letter。
+- 在重写前先给出结构诊断。
+- 保持语言克制、具体，并与证据强度匹配。
+
+### 证据纪律
+
+- 建立 claim-evidence matrix。
+- 检查没有证据支持的 causality、generality、priority 和 application claim。
+- 在证据不足时给出更安全的 wording。
+- 建议下一步最值得补的实验、分析、control 或降级表述。
+
+### 图与视觉故事
+
+- 审核 figure hierarchy、density、color、caption clarity 和 visual rhythm。
+- 检查只看图和 caption 是否能理解论文主线。
+- 把拥挤的图组改成 editor 更容易读懂的视觉论证。
+
+### 审稿回复与大修策略
+
+- 对 reviewer comments 分类和定级。
+- 准确复述 reviewer 的正面评价，让 editor 看见。
+- 起草基于证据的 point-by-point responses。
+- 区分误解、范围蔓延、技术性修改和致命问题。
 
 ## 这个 Skill 不做什么
 
@@ -31,18 +79,19 @@
 
 它不会：
 
-- 编造引用、数据、实验、审稿意见或期刊规则。
-- 把证据不足的 claim 包装成顶刊级结论。
-- 替代真实文献检索、统计分析、领域专家判断。
-- 保证任何期刊接收。
-- 鼓励夸大语言。
+- 编造引用、数据、实验、期刊规则或审稿意见
+- 保证任何期刊接收
+- 替代真实文献检索、统计分析、领域专家判断或伦理审查
+- 把弱证据包装成顶刊级语言
+- 偷偷添加用户数据不支持的 claim
 
-如果任务依赖某个期刊的最新 author guidelines，Codex 应该查询该期刊官网的最新规则，而不是凭记忆给出格式建议。
+如果任务依赖某个期刊的最新说明，AI agent 应该查询该期刊官网最新 author guidelines，而不是凭记忆给出格式、声明、数据政策或投稿要求。
 
 ## 仓库结构
 
 ```text
 top-journal-manuscript/
+├── AGENTS.md
 ├── SKILL.md
 ├── README.md
 ├── README.zh-CN.md
@@ -68,157 +117,133 @@ top-journal-manuscript/
     └── reference_audit.py
 ```
 
-## 核心工作流
+## 快速开始
 
-### 1. 顶刊潜力诊断
+### 通用 AI-Agent 用法
 
-当你有一个论文 idea、初步结果、摘要、Introduction 或完整草稿时，可以用这个 skill 判断它离顶刊还有多远。
-
-它会检查：
-
-- 目标期刊或期刊层级。
-- 中心 claim 是否清楚。
-- novelty 属于哪一类。
-- 最强证据是什么。
-- 最薄弱环节在哪里。
-- editor 可能会问什么。
-- reviewer 最可能攻击什么。
-- 下一步最值得补的实验、分析或重写动作是什么。
-
-### 2. Hypothesis-Driven 论文故事
-
-顶刊论文通常不是“我们做了很多实验”的流水账，而是一个清晰的科学故事：
+clone 或下载这个仓库，然后给你的 AI agent 这条指令：
 
 ```text
-异常现象或领域缺口 -> hypothesis -> 决定性测试 -> 机制 -> 意义
+Read AGENTS.md and SKILL.md in this repository. Use the top-journal-manuscript skill to evaluate my manuscript task. Load only the relevant reference file before answering.
 ```
 
-这个 skill 会帮助你回答：
-
-- 领域当前默认假设是什么？
-- 哪个现象或结果不符合这个假设？
-- 你的 hypothesis 如何解释这个矛盾？
-- 哪个实验、理论、模拟或分析是决定性的？
-- 如果读者相信这篇论文，领域认知会发生什么变化？
-- 哪些内容只是推测，必须降级表述？
-
-### 3. Claim-Evidence Matrix
-
-顶刊写作的核心不是语言华丽，而是每个 claim 都有对应证据。
-
-这个 skill 内置模板和脚本，用于生成：
+示例：
 
 ```text
-Claim | Evidence | Figure/Table | Strength | Missing control | Risk | Safer wording
+Use the top-journal-manuscript skill to assess whether this paper idea has top-journal potential. Return the central claim, novelty class, weakest evidence, likely reviewer objection, and highest-leverage next move.
 ```
 
-这在写 abstract、cover letter、response letter 和大修回复前尤其有用。
+### OpenAI/Codex 兼容安装方式
 
-### 4. 文献阅读与顶刊鉴赏力训练
-
-这个 skill 包含一个结构化文献阅读方法：
-
-1. 先读 abstract，把它当作论文压缩版。
-2. 再读 conclusion，看作者认为自己证明了什么。
-3. 读 Introduction 最后几段，找 gap、创新点和贡献。
-4. 看图和 caption，重建 claim chain。
-5. 提取创新点、文章结构、可复用表达、评价指标和图的逻辑。
-
-它也支持顶刊鉴赏力训练，例如：
-
-- 收集 20-50 篇目标期刊论文并分类 novelty。
-- 对照目标期刊 acceptance criteria 分析论文为什么被接收。
-- 去掉 title，混合顶刊和非顶刊 abstract，训练判断力。
-- 只看图和 caption，判断 central claim 是否能被看出来。
-
-### 5. Figure Aesthetics Audit
-
-对于顶刊，图不是装饰，而是 editor 和 reviewer 最快理解论文价值的入口。
-
-这个 skill 会检查：
-
-- 主图是否突出。
-- panel 是否有清晰主次。
-- 颜色是否克制。
-- 图是否过挤。
-- 留白是否足够。
-- 图型是否有节奏。
-- caption 是否告诉读者“应该看什么”。
-- 只看图和 caption 是否能理解论文主线。
-
-### 6. Reviewer Response Strategy
-
-审稿回复不只是逐条回答问题，还要让 editor 快速看见：
-
-- reviewer 对论文的正面评价。
-- 哪些问题已经被实质解决。
-- 哪些地方是误解，如何用证据澄清。
-- 哪些要求超出合理范围，如何礼貌设边界。
-- 哪些 speculative claim 应该降级或移到 Discussion。
-
-这个 skill 会把 reviewer comments 分类为：
-
-- positive signal
-- technical fix
-- evidence request
-- framing concern
-- misunderstanding
-- scope challenge
-- fatal concern
-
-然后生成更适合 editor 阅读的 response strategy。
-
-## 安装方法
-
-把这个仓库 clone 到 Codex skills 目录即可。
-
-### Windows PowerShell
+Windows PowerShell：
 
 ```powershell
 git clone https://github.com/HZ-KMNO/top-journal-manuscript-skill "$env:USERPROFILE\.codex\skills\top-journal-manuscript"
 ```
 
-### macOS 或 Linux
+macOS 或 Linux：
 
 ```bash
 git clone https://github.com/HZ-KMNO/top-journal-manuscript-skill ~/.codex/skills/top-journal-manuscript
 ```
 
-如果你设置了自定义 `CODEX_HOME`，则放到：
+如果你使用自定义 skill home，把仓库放到：
+
+```text
+$SKILL_HOME/top-journal-manuscript
+```
+
+对于 Codex 风格系统，通常是：
 
 ```text
 $CODEX_HOME/skills/top-journal-manuscript
 ```
 
-## 使用方法
-
-显式调用：
+## 示例 Prompt
 
 ```text
-Use $top-journal-manuscript to evaluate whether this paper idea has top-journal potential.
-```
-
-更多例子：
-
-```text
-Use $top-journal-manuscript to build a claim-evidence matrix from my Results section.
+Use $top-journal-manuscript to evaluate this idea for a broad top journal. Be strict about evidence and novelty.
 ```
 
 ```text
-Use $top-journal-manuscript to rewrite this abstract for a high-impact journal without overclaiming.
+Use the top-journal-manuscript skill to rewrite this abstract without overclaiming. First diagnose the central claim and evidence gap.
 ```
 
 ```text
-Use $top-journal-manuscript to audit my figures and captions for top-journal readability.
+Use this skill to build a claim-evidence matrix from my Results section.
 ```
 
 ```text
-Use $top-journal-manuscript to draft a response strategy for these reviewer comments.
+Use this skill to audit my figures and captions for top-journal readability.
 ```
+
+```text
+Use this skill to draft a response strategy for these reviewer comments. Repeat positive reviewer signals accurately for the editor.
+```
+
+```text
+Use this skill to train my top-journal taste from these 30 papers. Classify their novelty classes and acceptance rationale.
+```
+
+## 核心工作流
+
+### 1. 顶刊潜力诊断
+
+输出格式：
+
+```text
+Central claim:
+Novelty class:
+Target-journal fit:
+Best evidence:
+Weakest evidence:
+Likely editor question:
+Likely reviewer objection:
+Top-journal readiness:
+Highest-leverage next move:
+```
+
+### 2. Hypothesis-Driven Story
+
+默认论文 arc：
+
+```text
+Anomaly or gap -> hypothesis -> decisive test -> mechanism -> implication -> limitation
+```
+
+这样可以避免 manuscript 变成“按时间顺序列实验”的流水账。
+
+### 3. Claim-Evidence Audit
+
+这个 skill 会把每个主要 claim 都当成必须被支持、降级或删除的对象。
+
+```text
+Claim | Evidence | Figure/Table | Strength | Missing control | Risk | Safer wording
+```
+
+### 4. Figure-First Audit
+
+顶刊编辑往往会很快扫图。这个 skill 会检查：
+
+- 只看图和 caption 是否能看出 central claim
+- 决定性 panel 是否足够突出
+- 颜色是否克制且一致
+- 图是否拥挤
+- caption 是否告诉读者应该看什么
+
+### 5. Reviewer Response Strategy
+
+审稿意见会被分类为：
+
+```text
+positive signal | technical fix | evidence request | framing concern | misunderstanding | scope challenge | fatal concern
+```
+
+然后再起草冷静、基于证据、便于 editor 阅读的回复。
 
 ## 内置脚本
 
-这些脚本都是轻量辅助工具，不会自动修改你的原稿，除非你主动重定向输出。
+这些脚本是可选辅助工具，不会自动修改你的原稿，除非你主动重定向输出。
 
 ### Claim-Evidence Matrix
 
@@ -226,7 +251,7 @@ Use $top-journal-manuscript to draft a response strategy for these reviewer comm
 python scripts/claim_evidence_matrix.py claims.txt
 ```
 
-输入格式：
+输入：
 
 ```text
 claim | evidence | figure
@@ -238,7 +263,7 @@ claim | evidence | figure
 python scripts/manuscript_checklist.py manuscript.txt
 ```
 
-用于检查 section、figure mention、citation-like marker、story signal 和常见 overclaim 词。
+用于检查 section、figure mentions、citation-like markers、story signals、limitation language 和常见 overclaim terms。
 
 ### Reference Audit
 
@@ -246,27 +271,31 @@ python scripts/manuscript_checklist.py manuscript.txt
 python scripts/reference_audit.py manuscript.txt
 ```
 
-用于发现引用占位符、优先权 claim、过宽 claim 和 citation 风险。它不会在线验证引用。
+用于发现引用占位符、过宽 claim、priority claim 和 citation-risk patterns。它不会在线验证引用真实性。
 
-## 验证状态
+## 开发与验证
 
-该 skill 已通过官方 skill validator：
+在兼容环境中运行官方 skill validator：
 
-```text
-Skill is valid!
+```bash
+python path/to/quick_validate.py path/to/top-journal-manuscript
 ```
 
-三个内置脚本也已经用示例输入做过烟测。
+用小输入烟测脚本：
+
+```bash
+echo "We show a mechanism | experiment and simulation with controls | Fig. 2" | python scripts/claim_evidence_matrix.py -
+```
 
 ## 设计原则
 
-这个仓库的目标是保持一个真正可用的 skill，而不是堆满长文档的资料库。
-
-- `SKILL.md` 保持精炼，负责调度和核心规则。
-- `references/` 放详细工作流。
-- `assets/` 放可复用模板。
-- `scripts/` 放确定性辅助脚本。
+- `SKILL.md` 是核心 agent 操作指令。
+- `AGENTS.md` 是通用 AI agents 的入口。
+- `references/` 放按需加载的详细工作流。
+- `assets/` 放可复用模板和徽标。
+- `scripts/` 放确定性检查脚本。
+- `agents/openai.yaml` 是可选 OpenAI/Codex UI 元数据。
 
 ## 许可证
 
-本项目使用 MIT License。见 [LICENSE](LICENSE)。
+MIT License。见 [LICENSE](LICENSE)。

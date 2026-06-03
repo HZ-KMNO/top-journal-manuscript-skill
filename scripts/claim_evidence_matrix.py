@@ -27,8 +27,11 @@ RISK_TERMS = {
     "robust": "State the tested range or conditions.",
     "mechanism": "Mechanistic claims need causal or explanatory evidence.",
     "causes": "Causal language requires causal evidence.",
+    "drives": "Causal language requires causal evidence.",
+    "generalizable": "Generality requires multiple systems or conditions.",
     "clinical": "Application claims need application evidence.",
     "real-world": "Real-world claims need real-world validation.",
+    "paradigm": "Prestige claims invite editorial skepticism.",
 }
 
 
@@ -93,9 +96,34 @@ def safer_wording(claim: str) -> str:
     return claim
 
 
+def next_step(row: Row) -> str:
+    claim = row.claim.lower()
+    evidence = row.evidence.lower()
+    if not row.evidence:
+        return "Add direct evidence or narrow the claim."
+    if any(term in claim for term in ["mechanism", "cause", "causes", "drives"]):
+        return "Add perturbation, control, or alternative-explanation test."
+    if any(term in claim for term in ["universal", "general", "generalizable", "robust"]):
+        return "Test additional systems, conditions, datasets, or parameter ranges."
+    if any(term in claim for term in ["clinical", "real-world", "application"]):
+        return "Add application-relevant validation or move to Discussion as speculation."
+    if "control" not in evidence:
+        return "Identify the key control or comparison."
+    return "State boundary conditions and connect to the main figure."
+
+
 def write_csv(rows: Iterable[Row]) -> None:
     writer = csv.writer(sys.stdout, lineterminator="\n")
-    writer.writerow(["Claim", "Evidence", "Figure/Table", "Strength", "Missing control", "Risk", "Safer wording"])
+    writer.writerow([
+        "Claim",
+        "Evidence",
+        "Figure/Table",
+        "Strength",
+        "Missing control",
+        "Risk",
+        "Safer wording",
+        "Next experiment or analysis",
+    ])
     for row in rows:
         writer.writerow([
             row.claim,
@@ -105,6 +133,7 @@ def write_csv(rows: Iterable[Row]) -> None:
             "" if row.evidence else "Add direct evidence, control, or narrower wording.",
             risks_for(row.claim),
             safer_wording(row.claim),
+            next_step(row),
         ])
 
 

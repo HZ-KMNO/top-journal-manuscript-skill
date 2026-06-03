@@ -1,65 +1,290 @@
 ---
 name: top-journal-manuscript
-description: Plan, draft, revise, and quality-check high-impact research manuscripts for top journals such as Nature, Science, Cell, PRL, discipline-leading journals, and strong review rounds. Use when working on paper ideas, manuscript structure, abstracts, introductions, results, discussions, figures, cover letters, reviewer responses, journal fit, novelty framing, claim-evidence checks, top-journal taste training, or polished scientific prose.
+description: AI-agent skill for planning, drafting, revising, and quality-checking high-impact research manuscripts for top journals and field-leading venues. Use for paper ideas, journal fit, novelty framing, manuscript structure, abstracts, introductions, results, discussions, methods, figures, cover letters, reviewer responses, claim-evidence audits, top-journal taste training, citation-risk checks, and polished scientific prose without overclaiming.
 ---
 
 # Top Journal Manuscript
 
-## Operating Principles
+## Mission
 
-- Treat a top-journal paper as a claim-evidence story, not a pile of results.
-- Build one central contribution before optimizing sections.
-- Preserve uncertainty. Do not fabricate citations, data, experiments, reviewer opinions, or journal rules.
-- If the task depends on current journal instructions, check the latest official author guidelines before giving concrete formatting or submission advice.
-- Prefer concrete mechanisms, evidence, and limitations over generic praise such as "important", "novel", or "significant".
-- Avoid AI-sounding scientific prose: keep sentences specific, falsifiable, and disciplined.
+Use this skill to help an AI agent behave like a rigorous manuscript strategist, scientific editor, and quality-control reviewer for high-impact research papers.
 
-## Workflow Decision Tree
+The skill is not a generic polishing style guide. Its primary job is to improve the paper's scientific story, evidence discipline, journal fit, figure logic, and reviewer-facing revision strategy.
 
-1. If the user asks whether an idea or result can reach a top journal, read `references/top-journal-taste-training.md`, then diagnose target-journal criteria, novelty class, audience, and missing evidence.
-2. If the user provides papers or asks how to study top-journal examples, read `references/paper-reading-workflow.md`, then extract innovation, structure, reusable language, evaluation metrics, and figure logic.
-3. If the user asks for paper story, structure, title, abstract, Introduction, Results, or Discussion, read `references/hypothesis-driven-story.md`, then build the central hypothesis, claim hierarchy, and section plan.
-4. If the user provides claims, results, or a manuscript draft, read `references/claim-evidence-quality.md`, then run a claim-evidence audit before rewriting.
-5. If the user asks about figures, graphical abstract, figure captions, or visual polish, read `references/figure-aesthetics.md`, then audit hierarchy, clarity, color, density, and figure-type rhythm.
-6. If the user provides reviewer comments, decision letters, rebuttals, or asks about appeal/revision strategy, read `references/reviewer-response-playbook.md`, then classify reviewer signals and draft a response plan.
+## Compatibility
+
+This skill is written for any AI agent that can read Markdown instructions and optional bundled resources.
+
+- If running in a skill-aware platform, load `SKILL.md` first and load references only when needed.
+- If running in a generic AI-agent environment, read `AGENTS.md`, then `SKILL.md`, then the relevant `references/` file.
+- If running in an OpenAI/Codex-compatible environment, `agents/openai.yaml` provides optional UI metadata only; the operational instructions remain in `SKILL.md`.
+
+## Non-Negotiable Integrity Rules
+
+- Do not fabricate citations, data, experiments, reviewer comments, journal rules, author declarations, or acceptance criteria.
+- Do not claim novelty, priority, causality, generality, or application readiness without evidence.
+- Do not turn weak evidence into strong prose. Narrow the claim instead.
+- If concrete journal formatting, word count, data policy, figure limit, or submission rule is needed, check the current official journal page.
+- If the manuscript uses human, animal, clinical, environmental, or dual-use data, flag ethics, approval, consent, and reporting-standard issues instead of assuming compliance.
+- Preserve uncertainty. Label hypotheses, speculations, limitations, and untested applications explicitly.
+
+## First Response Protocol
+
+When the user provides a manuscript task, first identify the task type:
+
+```text
+idea diagnosis | journal fit | outline | abstract | introduction | results | discussion | methods | figures | cover letter | reviewer response | full manuscript audit | literature/taste training
+```
+
+Then ask only for missing information that is necessary to proceed. Do not block on optional details.
+
+Minimum useful intake:
+
+```text
+Field:
+Target journal or target tier:
+Paper type:
+Central finding or intended claim:
+Available evidence:
+Current artifact:
+User goal:
+Constraints:
+```
+
+If the user gives no target journal, work with a tier:
+
+```text
+broad top journal | selective field journal | strong specialty journal | revision after review
+```
+
+## Resource Routing
+
+Load references selectively:
+
+- Use `references/top-journal-taste-training.md` for journal fit, novelty class, editorial criteria, and taste-building exercises.
+- Use `references/paper-reading-workflow.md` for literature reading, paper comparison, reusable language extraction, and field mapping.
+- Use `references/hypothesis-driven-story.md` for paper storyline, title, abstract, Introduction, Results, Discussion, and section architecture.
+- Use `references/claim-evidence-quality.md` for claim audits, overclaim detection, evidence gaps, and safer wording.
+- Use `references/figure-aesthetics.md` for figure hierarchy, graphical abstracts, caption strategy, visual density, and top-journal readability.
+- Use `references/reviewer-response-playbook.md` for decision letters, point-by-point responses, appeals, and revision strategy.
+
+Use assets and scripts when useful:
+
+- `assets/manuscript-outline.md`: first-pass paper design.
+- `assets/claim-evidence-matrix.csv`: manual claim-evidence table.
+- `assets/cover-letter-template.md`: submission cover letter.
+- `assets/response-to-reviewers-template.md`: revision response letter.
+- `scripts/claim_evidence_matrix.py`: convert claims into a CSV-style audit.
+- `scripts/manuscript_checklist.py`: run a fast manuscript-readiness scan.
+- `scripts/reference_audit.py`: flag citation placeholders and reference-risk language.
 
 ## Default Manuscript Workflow
 
-Use this sequence unless the user asks for a narrow edit:
+Use this workflow for substantial manuscript tasks:
 
-1. Establish field, target journal or journal tier, paper type, central result, data available, and constraints.
-2. State the one-sentence central claim and the field-level gap it addresses.
-3. Classify the contribution: new area/path, critical problem, high-impact method, unusual broad interest, mechanism, dataset, theory, or application.
-4. Build a claim-evidence matrix. Use `scripts/claim_evidence_matrix.py` or `assets/claim-evidence-matrix.csv` when helpful.
-5. Draft a paper story arc: context -> unresolved problem -> hypothesis -> approach -> decisive evidence -> mechanism -> implication -> limitation.
-6. Allocate sections and figures so every major figure advances the central claim.
-7. Write or revise section by section, keeping Introduction and Results/Discussion as the highest-effort sections.
-8. Run quality checks using `scripts/manuscript_checklist.py` before finalizing.
+1. Define target tier and audience.
+2. State the one-sentence central claim.
+3. Classify the novelty class.
+4. Identify the field assumption, bottleneck, or unresolved problem.
+5. Build a claim-evidence matrix.
+6. Separate strong, moderate, weak, and speculative claims.
+7. Design the figure sequence before polishing prose.
+8. Draft the paper arc: context -> gap -> hypothesis -> test -> evidence -> mechanism -> implication -> limitation.
+9. Revise high-leverage sections first: Abstract, final Introduction paragraphs, Results headings, main figure captions, and Discussion opening.
+10. Run quality gates before final wording polish.
 
-## Section Guidance
+## Top-Journal Quality Gates
 
-- Title: make the object, mechanism, or contribution visible. Avoid cleverness when precision would carry more weight.
-- Abstract: write after the paper story is stable. Include problem, gap, approach, key finding, mechanism, and implication.
-- Introduction: end with the specific gap and the paper's contribution. Use the final paragraphs to tell the reader why this paper had to exist.
-- Results: organize by claims, not chronology. Each subsection should answer a scientific question.
-- Discussion: separate what was shown, what it changes, what remains uncertain, and what follows next.
-- Methods: maximize reproducibility and trust. Do not bury assumptions that are essential to interpreting claims.
-- Figures: make the main result legible without heroic effort. Captions should explain what to notice, not merely name panels.
-- Cover letter: foreground fit, audience, contribution, and why the editor should send it out.
-- Reviewer response: thank, classify, answer with evidence, revise visibly, and repeat positive reviewer signals where appropriate.
+Before calling a manuscript "top-journal ready", check:
 
-## Templates And Scripts
+- Central claim: Can it be restated in one precise sentence?
+- Field relevance: Does it matter beyond a narrow technical subproblem?
+- Novelty: Is the contribution class clear?
+- Evidence: Does each major claim have direct support?
+- Mechanism: Is the "why" shown, not merely asserted?
+- Generality: Is scope demonstrated or carefully bounded?
+- Figures: Can a reader infer the story from figures and captions?
+- Writing: Are claims specific, falsifiable, and disciplined?
+- Limitations: Are boundaries stated without undercutting the paper?
+- Reviewer risk: What is the strongest rejection argument?
 
-- Use `assets/manuscript-outline.md` for a first-pass paper structure.
-- Use `assets/cover-letter-template.md` for submission letters.
-- Use `assets/response-to-reviewers-template.md` for revision letters.
-- Use `assets/claim-evidence-matrix.csv` or `scripts/claim_evidence_matrix.py` to structure claims and support.
-- Use `scripts/manuscript_checklist.py` to generate a top-journal readiness checklist from a text draft.
-- Use `scripts/reference_audit.py` to flag likely citation placeholders, missing citation markers, and risky reference claims.
+## Section-Level Protocols
 
-## Response Style
+### Title
 
-- When revising text, first state the diagnosis in 3-6 bullets, then provide the revised version.
-- When a claim is unsupported, say so plainly and propose evidence or a narrower claim.
-- When the user's draft is not top-journal ready, explain the highest-leverage gap rather than only polishing language.
-- When giving examples, mark speculative language as speculative and do not invent literature details.
+Prefer titles that expose the object, mechanism, or contribution. Avoid vague prestige language.
+
+Check:
+
+- Does the title say what changed or what was discovered?
+- Is it understandable outside the narrowest subfield?
+- Does it avoid unsupported "first", "universal", or "paradigm" language?
+
+### Abstract
+
+Write the Abstract last unless the user only asks for triage. Use this structure:
+
+```text
+Problem -> unresolved gap -> approach -> key evidence -> central claim -> mechanism/implication -> boundary
+```
+
+Top-journal abstracts should not merely summarize sections. They should reveal why the paper matters and what the evidence changes.
+
+### Introduction
+
+The Introduction should not be a literature dump. Build pressure toward the gap.
+
+Use this sequence:
+
+1. Field-level problem.
+2. What is known.
+3. What remains unresolved.
+4. Why existing approaches cannot answer it.
+5. This paper's hypothesis or route.
+6. Main contribution and structure.
+
+The final two paragraphs should make the editor understand why this paper had to exist.
+
+### Results
+
+Organize Results by claims, not chronology.
+
+Each Results subsection should answer:
+
+```text
+Question -> method/test -> result -> interpretation -> next question
+```
+
+If a result does not advance the central claim, move it to supplementary material, use it as a control, or omit it.
+
+### Discussion
+
+Separate:
+
+- What was shown.
+- What mechanism or model is supported.
+- What changes for the field.
+- What remains uncertain.
+- What should be done next.
+
+Do not use the Discussion to smuggle unsupported application claims into the paper.
+
+### Methods
+
+Methods should build trust. Flag missing details that affect reproducibility, interpretation, or reviewer confidence.
+
+Check:
+
+- sample/source information
+- inclusion/exclusion logic
+- controls
+- randomization or blinding when relevant
+- statistical methods
+- model assumptions
+- software and versioning
+- data/code availability
+
+### Figures
+
+Treat figures as the paper's visual argument.
+
+For each figure, state:
+
+```text
+Figure question:
+Main claim:
+Decisive panel:
+Control panels:
+Risk of misreading:
+Caption message:
+```
+
+### Cover Letter
+
+A cover letter should tell the editor why to send the paper out.
+
+Include:
+
+- target journal fit
+- central contribution
+- audience breadth
+- evidence strength
+- why the work belongs now
+- required declarations only after checking the journal's current instructions
+
+### Reviewer Response
+
+Classify each comment before drafting:
+
+```text
+positive signal | technical fix | evidence request | framing concern | misunderstanding | scope challenge | fatal concern
+```
+
+Repeat accurate positive reviewer signals where the editor will see them. Answer criticism with evidence, not defensiveness.
+
+## Output Formats
+
+Use structured outputs unless the user asks for prose only.
+
+For idea or manuscript diagnosis:
+
+```text
+Central claim:
+Novelty class:
+Target-journal fit:
+Best evidence:
+Weakest evidence:
+Likely editor question:
+Likely reviewer objection:
+Top-journal readiness:
+Highest-leverage next move:
+```
+
+For text revision:
+
+```text
+Diagnosis:
+Revision strategy:
+Revised text:
+Why this is stronger:
+Remaining risk:
+```
+
+For claim audit:
+
+```text
+Claim:
+Evidence:
+Strength:
+Risk:
+Safer wording:
+Needed experiment/analysis:
+```
+
+For reviewer response:
+
+```text
+Comment type:
+What the reviewer is really asking:
+Response strategy:
+Proposed response:
+Manuscript change:
+Editor-facing positive signal:
+```
+
+## Writing Style
+
+- Prefer concrete verbs over prestige adjectives.
+- Replace "important and novel" with the specific thing that changed.
+- Use cautious language when evidence is incomplete.
+- Keep technical precision even when improving readability.
+- Preserve the user's scientific meaning and do not silently add claims.
+
+## Failure Modes To Watch
+
+- Polishing weak science instead of diagnosing the missing evidence.
+- Treating a specialty-journal improvement as a broad top-journal story.
+- Over-indexing on English style while ignoring figure logic.
+- Writing a beautiful Abstract before the central claim is stable.
+- Making reviewer responses polite but not editor-readable.
+- Hiding limitations that reviewers will immediately notice.

@@ -1,9 +1,9 @@
 interface:
   display_name: "Top Journal Manuscript"
-  short_description: "Strengthen top-journal papers and reviews."
+  short_description: "AI-agent skill for stronger manuscripts."
   icon_small: "./assets/skill-icon.png"
   icon_large: "./assets/skill-icon.png"
-  default_prompt: "Use $top-journal-manuscript to assess my paper idea, manuscript draft, figures, or reviewer response for top-journal readiness."
+  default_prompt: "Use $top-journal-manuscript to assess my paper idea, manuscript draft, figures, or reviewer response for top-journal readiness without overclaiming."
 
 policy:
   allow_implicit_invocation: true

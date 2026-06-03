@@ -4,9 +4,15 @@
 
 ## Target Journal Or Tier
 
+Audience:
+
+Journal criteria to satisfy:
+
 ## One-Sentence Central Claim
 
 ## Novelty Class
+
+New phenomenon / mechanism / method / theory / dataset / application / critical problem:
 
 ## Field Gap
 
@@ -14,14 +20,20 @@
 
 ## Hypothesis Or Core Mechanism
 
+## Claim-Evidence Matrix
+
+| Claim | Evidence | Figure/Table | Strength | Missing Control | Safer Wording |
+|---|---|---|---|---|---|
+|  |  |  |  |  |  |
+
 ## Figure Plan
 
-| Figure | Question | Main Claim | Evidence | Risk |
-|---|---|---|---|---|
-| Fig. 1 |  |  |  |  |
-| Fig. 2 |  |  |  |  |
-| Fig. 3 |  |  |  |  |
-| Fig. 4 |  |  |  |  |
+| Figure | Question | Main Claim | Decisive Panel | Control Panels | Risk Of Misreading |
+|---|---|---|---|---|---|
+| Fig. 1 |  |  |  |  |  |
+| Fig. 2 |  |  |  |  |  |
+| Fig. 3 |  |  |  |  |  |
+| Fig. 4 |  |  |  |  |  |
 
 ## Section Plan
 
@@ -39,13 +51,20 @@ Implication:
 Field problem:
 Known limitation:
 Specific gap:
+Why now:
 This paper:
 
 ### Results
 
-1. 
-2. 
-3. 
+1. Question:
+   Claim:
+   Evidence:
+2. Question:
+   Claim:
+   Evidence:
+3. Question:
+   Claim:
+   Evidence:
 
 ### Discussion
 
@@ -59,3 +78,12 @@ Future directions:
 Key assumptions:
 Controls:
 Reproducibility details:
+Statistics/model assumptions:
+Data/code availability:
+
+## Reviewer Risk
+
+Likely editor question:
+Likely reviewer objection:
+Most vulnerable claim:
+Highest-leverage next experiment or analysis:

@@ -30,6 +30,8 @@ OVERCLAIM_TERMS = [
     "breakthrough",
     "revolutionary",
     "robust",
+    "generalizable",
+    "drives",
     "clinical",
     "real-world",
 ]
@@ -42,6 +44,17 @@ STORY_TERMS = [
     "we find",
     "suggest",
     "consistent with",
+    "field",
+    "gap",
+]
+
+JOURNAL_FIT_TERMS = [
+    "journal",
+    "editor",
+    "audience",
+    "broad interest",
+    "significance",
+    "impact",
 ]
 
 
@@ -77,6 +90,7 @@ def main() -> int:
     citation_mentions = count(r"\[[0-9, -]+\]|\([A-Z][A-Za-z-]+(?: et al\.)?,? \d{4}\)", text)
     overclaims = [term for term in OVERCLAIM_TERMS if re.search(rf"\b{re.escape(term)}\b", lower)]
     story_hits = [term for term in STORY_TERMS if term in lower]
+    journal_hits = [term for term in JOURNAL_FIT_TERMS if term in lower]
 
     print("# Top-Journal Manuscript Checklist")
     print()
@@ -94,6 +108,7 @@ def main() -> int:
 
     print("## Story Signals")
     print(f"- {status(bool(story_hits))} Mechanism/hypothesis language: {', '.join(story_hits) if story_hits else 'none detected'}")
+    print(f"- {status(bool(journal_hits))} Journal/audience language: {', '.join(journal_hits) if journal_hits else 'none detected'}")
     print(f"- {status(figure_mentions >= 3)} Figures appear integrated with the text")
     print(f"- {status(citation_mentions >= 3)} Citations appear in the draft")
     print()
@@ -114,6 +129,7 @@ def main() -> int:
     print("- State the one-sentence central claim.")
     print("- Build or update the claim-evidence matrix.")
     print("- Check whether each main figure answers one scientific question.")
+    print("- Identify the target journal audience and likely editor objection.")
     print("- Narrow any claim whose evidence is indirect or single-system only.")
     return 0
 

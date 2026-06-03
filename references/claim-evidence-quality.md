@@ -29,6 +29,30 @@ Map each claim to evidence:
 - Prior literature.
 - Expert or reviewer validation.
 
+## Evidence Strength Ladder
+
+Use this ladder:
+
+```text
+speculative: plausible idea, no direct test
+weak: indirect support or single uncontrolled observation
+moderate: direct evidence with limited scope or missing controls
+strong: direct evidence with controls and replication
+decisive: evidence rules out key alternatives and supports mechanism
+```
+
+When revising, match wording to the ladder.
+
+Examples:
+
+```text
+speculative -> may indicate / raises the possibility
+weak -> is consistent with
+moderate -> supports
+strong -> demonstrates under these conditions
+decisive -> establishes, if alternatives are ruled out
+```
+
 ## Claim-Evidence Matrix
 
 Use:
@@ -66,6 +90,38 @@ under the tested conditions
 raises the possibility that
 ```
 
+## Causality And Mechanism Checks
+
+Before using causal or mechanistic language, ask:
+
+- Was X manipulated, or only observed?
+- Was Y measured directly?
+- Were alternative explanations controlled?
+- Is temporal order clear?
+- Does the model make a prediction that was tested?
+- Does the mechanism hold beyond one condition?
+
+If not, downgrade:
+
+```text
+causes -> is associated with
+drives -> is consistent with a role in
+mechanism -> possible mechanism / model
+generalizes -> was observed across the tested conditions
+```
+
+## Abstract And Cover Letter Risk
+
+Claims become riskier in Abstracts and cover letters because editors read them first. Audit these documents more strictly than body text.
+
+Flag:
+
+- unsupported field-wide claims
+- "first" claims without verified search
+- application claims not shown in the paper
+- claims that omit key boundary conditions
+- novelty claims not tied to target-journal criteria
+
 ## Top-Journal Gap Diagnosis
 
 If a manuscript feels below target tier, identify the main gap:
@@ -93,3 +149,13 @@ Safer wording:
 Top-journal risk:
 Recommended next experiment/analysis/rewrite:
 ```
+
+## Revision Priority
+
+Fix in this order:
+
+1. False or unsupported claims.
+2. Claims that exceed evidence strength.
+3. Missing controls for central claims.
+4. Vague claims that cannot be tested.
+5. Language polish.

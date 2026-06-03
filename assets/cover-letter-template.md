@@ -12,7 +12,9 @@ Our study makes three contributions:
 2. [CONTRIBUTION 2]
 3. [CONTRIBUTION 3]
 
-We believe the manuscript is suited to [JOURNAL] because [JOURNAL FIT: audience, breadth, criterion, or field importance].
+We believe the manuscript is suited to [JOURNAL] because [JOURNAL FIT: audience, breadth, editorial criterion, or field importance]. The work should be of interest to [AUDIENCE 1], [AUDIENCE 2], and [AUDIENCE 3] because [WHY THIS GROUP CARES].
+
+The central evidence supporting this claim is [KEY FIGURE/RESULT], which shows [EVIDENCE IN ONE SENTENCE]. We also provide [CONTROL/VALIDATION/GENERALITY EVIDENCE] to address [LIKELY REVIEWER CONCERN].
 
 The manuscript is original, is not under consideration elsewhere, and all authors have approved the submission. [Add required declarations only after checking current journal instructions.]
 
