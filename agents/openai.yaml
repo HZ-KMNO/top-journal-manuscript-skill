@@ -1,0 +1,7 @@
+interface:
+  display_name: "Top Journal Manuscript"
+  short_description: "Strengthen top-journal papers and reviews."
+  default_prompt: "Use $top-journal-manuscript to assess my paper idea, manuscript draft, figures, or reviewer response for top-journal readiness."
+
+policy:
+  allow_implicit_invocation: true
