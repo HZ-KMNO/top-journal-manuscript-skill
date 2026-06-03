@@ -1,6 +1,8 @@
 interface:
   display_name: "Top Journal Manuscript"
   short_description: "Strengthen top-journal papers and reviews."
+  icon_small: "./assets/skill-icon.png"
+  icon_large: "./assets/skill-icon.png"
   default_prompt: "Use $top-journal-manuscript to assess my paper idea, manuscript draft, figures, or reviewer response for top-journal readiness."
 
 policy:

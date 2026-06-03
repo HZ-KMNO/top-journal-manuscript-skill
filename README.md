@@ -1,5 +1,7 @@
 # Top Journal Manuscript Skill
 
+![Top Journal Manuscript Skill logo](assets/skill-icon.png)
+
 This repository is a **Codex skill** for planning, drafting, revising, and quality-checking research manuscripts aimed at top journals.
 
 It is designed for researchers who want help turning a research idea, results package, manuscript draft, figure set, cover letter, or reviewer-response round into a stronger top-journal submission strategy. The skill focuses on scientific story, evidence discipline, journal fit, figure clarity, and reviewer-facing revision strategy rather than generic language polishing.
@@ -49,7 +51,8 @@ top-journal-manuscript/
 │   ├── claim-evidence-matrix.csv
 │   ├── cover-letter-template.md
 │   ├── manuscript-outline.md
-│   └── response-to-reviewers-template.md
+│   ├── response-to-reviewers-template.md
+│   └── skill-icon.png
 ├── references/
 │   ├── claim-evidence-quality.md
 │   ├── figure-aesthetics.md

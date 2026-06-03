@@ -1,5 +1,7 @@
 # 顶刊论文写作 Skill
 
+![顶刊论文写作 Skill 标志](assets/skill-icon.png)
+
 这是一个 **Codex skill**，用于帮助研究者规划、撰写、修改和质控面向顶级期刊的科研论文。
 
 它不是普通的英文润色工具，而是一个“论文策略编辑 + 顶刊质控器”。它关注的是论文是否有清晰的中心贡献、是否具备足够证据、是否适合目标期刊、图是否能快速传达核心发现、审稿回复是否能让 editor 看见关键价值。
@@ -49,7 +51,8 @@ top-journal-manuscript/
 │   ├── claim-evidence-matrix.csv
 │   ├── cover-letter-template.md
 │   ├── manuscript-outline.md
-│   └── response-to-reviewers-template.md
+│   ├── response-to-reviewers-template.md
+│   └── skill-icon.png
 ├── references/
 │   ├── claim-evidence-quality.md
 │   ├── figure-aesthetics.md
