@@ -1,301 +1,257 @@
-# 📚 顶刊论文写作技能
+# 顶刊论文写作技能
 
 <p align="center">
   <img src="assets/skill-icon.png" alt="顶刊论文写作技能标志" width="220">
 </p>
 
-💡 这是一个面向智能体的科研论文技能，用于规划、撰写、修改和质控面向顶级期刊与领域旗舰期刊的论文稿件。
+## 概览
 
-💡 它可以被任何能读取 Markdown 指令的智能体使用，同时也保留了 OpenAI 和 Codex 兼容的元数据、可复用模板和轻量审查脚本。
+🧭 这个仓库提供一个面向智能体的科研论文技能，用于规划、撰写、修改和质控面向顶级期刊与领域旗舰期刊的论文稿。
 
-💡 英文文档见 [README.md](README.md)。
+🤖 任何能读取 Markdown 指令的智能体都可以使用这个技能；仓库也包含 OpenAI/Codex 兼容元数据、可复用模板和轻量审查脚本。
 
-## 💡 为什么需要这个技能
+🌐 英文说明见 [README.md](README.md)。
 
-💡 很多论文助手只会润色句子。润色当然有用，但顶刊论文通常不是死在语言上，而是死在更前面的地方：中心论断不清楚、创新类型模糊、证据链不够、图太拥挤、最强结果没有被放到前台，或者审稿回复没有让 编辑看见关键信号。
+## 为什么需要这个技能
 
-💡 `top-journal-manuscript` 旨在让智能体更像一个有经验的论文策略编辑：
+🎯 很多论文助手只会润色句子，但高影响力论文往往更早就出问题：中心主张不清楚、创新类型薄弱、图表逻辑拥挤、最强证据没有被放到前台，或者审稿回复策略不足。
 
-- ✅ 找出一篇论文真正的一句话中心论断
-- ✅ 判断 创新类型 和目标期刊适配度
-- ✅ 建立 论断证据矩阵
-- ✅ 识别 过度声称、缺失对照、证据不足和应用推断过度
-- ✅ 规划 摘要、引言、结果、讨论、方法、图、投稿信和审稿回复
-- ✅ 通过对照已发表论文与期刊标准训练“顶刊鉴赏力”
+🧠 `top-journal-manuscript` 帮助智能体更像论文策略编辑，而不是只做表层语言润色。
 
-## 🤖 支持哪些智能体
+🔎 它帮助识别一句话中心主张、判断创新类型和期刊适配度、建立主张-证据矩阵、诊断过度主张和缺失对照、组织论文各部分，并通过已发表论文和期刊标准训练顶刊判断力。
 
-💡 这个仓库不是只面向单一产品。
+## 支持的智能体
 
-💡 可以用于：
+🧩 这个技能不局限于单一产品或单一智能体框架。
 
-- ✅ OpenAI 和 Codex 兼容的技能系统
-- ✅ 能读取仓库说明的本地编程智能体
-- ✅ 科研写作智能体
-- ✅ 自定义大语言模型智能体
-- ✅ 人工提示词工作流，也就是让任意 AI 模型先读 `SKILL.md`
+🤝 它可用于 OpenAI/Codex 兼容技能系统、能读取仓库说明的本地代码智能体、科研写作智能体、可访问文件的大语言模型智能体，以及由人工提示模型先阅读 `SKILL.md` 的工作流。
 
-💡 对于通用智能体，先读 [AGENTS.md](AGENTS.md) 和 [SKILL.md](SKILL.md)。对于 OpenAI 和 Codex 兼容环境，[agents/openai.yaml](agents/openai.yaml) 只是可选 UI 元数据。
+📌 通用智能体应先阅读 [AGENTS.md](AGENTS.md) 和 [SKILL.md](SKILL.md)；OpenAI/Codex 兼容环境还可以使用 [agents/openai.yaml](agents/openai.yaml) 作为可选界面元数据。
 
-## 🎯 这个技能能做什么
+## 这个技能能做什么
 
-### 📌 论文策略
+🧭 论文策略：这个技能评估论文想法或结果是否有顶刊潜力，把观察、异常现象或初步发现转化为假设驱动的论文故事，区分领域级贡献和窄技术改进，并在投稿前识别最强拒稿理由。
 
-- ✅ 判断一个 想法、初步结果或草稿是否有顶刊潜力。
-- ✅ 把异常现象、初步发现或零散实验变成 假设驱动 的论文故事。
-- ✅ 区分“领域级贡献”和“窄技术改进”。
-- ✅ 在投稿前找出最强拒稿理由。
+✍️ 写作与结构：这个技能设计从问题到意义的论文主线，起草和修改题目、摘要、引言、结果、讨论、方法、图注和投稿信，并在重写前给出结构化诊断。
 
-### 📌 写作与结构
+🧪 证据纪律：这个技能建立主张-证据矩阵，标记缺乏支持的因果性、普遍性、优先性和应用性主张，在证据较弱时建议更安全的表述，并推荐下一步实验、分析、对照或降级动作。
 
-- ✅ 设计从问题到意义的论文弧线。
-- ✅ 起草和修改 标题、摘要、引言、结果、讨论、方法、图注和投稿信。
-- ✅ 在重写前先给出结构诊断。
-- ✅ 保持语言克制、具体，并与证据强度匹配。
+🎨 图表与视觉故事：这个技能审核图表层级、信息密度、颜色、图注清晰度和视觉节奏，检查只看图和图注是否能推断中心故事，并帮助把拥挤图组转化为编辑易读的视觉论证。
 
-### 📌 证据纪律
+📝 审稿与修改：这个技能按类型和严重程度分类审稿意见，准确复述审稿人的正面信号，让编辑看见关键价值，起草基于证据的逐点回复，并区分误解、范围蔓延、技术性修改和致命问题。
 
-- ✅ 建立 论断证据矩阵。
-- ✅ 检查没有证据支持的 因果性、普遍性、优先性和应用性论断。
-- ✅ 在证据不足时给出更安全的措辞。
-- ✅ 建议下一步最值得补的实验、分析、对照或降级表述。
+## 这个技能不做什么
 
-### 📌 图与视觉故事
+🛡️ 这个技能严格遵守科研诚信。
 
-- ✅ 审核 图层级、密度、颜色、图注清晰度和视觉节奏。
-- ✅ 检查只看图和 图注是否能理解论文主线。
-- ✅ 把拥挤的图组改成 编辑更容易读懂的视觉论证。
+🚫 它不会编造引用、数据、实验、期刊规则、审稿意见或接收标准。
 
-### 📌 审稿回复与大修策略
+🚫 它不会保证任何期刊接收，不会替代真实文献检索、统计分析、领域专家评审或伦理审查，不会把弱证据包装成顶刊语言，也不会悄悄加入用户数据不支持的主张。
 
-- ✅ 对 审稿意见 分类和定级。
-- ✅ 准确复述 审稿人的正面评价，让 编辑看见。
-- ✅ 起草基于证据的 逐条回复。
-- ✅ 区分误解、范围蔓延、技术性修改和致命问题。
+📚 如果任务依赖当前期刊说明，智能体应先查询该期刊官网最新规则，再给出具体格式、声明、数据政策或投稿建议。
 
-## 🎯 这个 Skill 不做什么
+## 仓库结构
 
-💡 这个技能对科研诚信保持严格限制。
-
-💡 它不会：
-
-- ✅ 编造引用、数据、实验、期刊规则或审稿意见
-- ✅ 保证任何期刊接收
-- ✅ 替代真实文献检索、统计分析、领域专家判断或伦理审查
-- ✅ 把弱证据包装成顶刊级语言
-- ✅ 偷偷添加用户数据不支持的论断
-
-💡 如果任务依赖某个期刊的最新说明，智能体应该查询该期刊官网最新作者指南，而不是凭记忆给出格式、声明、数据政策或投稿要求。
-
-## 🗂️ 仓库结构
+📁 这个仓库由一个核心技能文件、一个通用智能体入口、详细参考文件、可复用素材和确定性辅助脚本组成。
 
 ```text
 top-journal-manuscript/
-├── AGENTS.md
-├── SKILL.md
-├── README.md
-├── README.zh-CN.md
-├── LICENSE
-├── agents/
-│   └── openai.yaml
-├── assets/
-│   ├── claim-evidence-matrix.csv
-│   ├── cover-letter-template.md
-│   ├── manuscript-outline.md
-│   ├── response-to-reviewers-template.md
-│   └── skill-icon.png
-├── references/
-│   ├── claim-evidence-quality.md
-│   ├── figure-aesthetics.md
-│   ├── 假设驱动-story.md
-│   ├── paper-reading-workflow.md
-│   ├── reviewer-response-playbook.md
-│   └── top-journal-taste-training.md
-└── scripts/
-    ├── claim_evidence_matrix.py
-    ├── manuscript_checklist.py
-    └── reference_audit.py
+|-- AGENTS.md
+|-- SKILL.md
+|-- README.md
+|-- README.zh-CN.md
+|-- LICENSE
+|-- agents/
+|   `-- openai.yaml
+|-- assets/
+|   |-- claim-evidence-matrix.csv
+|   |-- cover-letter-template.md
+|   |-- manuscript-outline.md
+|   |-- response-to-reviewers-template.md
+|   `-- skill-icon.png
+|-- references/
+|   |-- claim-evidence-quality.md
+|   |-- figure-aesthetics.md
+|   |-- hypothesis-driven-story.md
+|   |-- paper-reading-workflow.md
+|   |-- reviewer-response-playbook.md
+|   `-- top-journal-taste-training.md
+`-- scripts/
+    |-- claim_evidence_matrix.py
+    |-- manuscript_checklist.py
+    `-- reference_audit.py
 ```
 
-## 🚀 快速开始
+## 快速开始
 
-### 🤖 通用智能体用法
-
-💡 克隆或下载这个仓库，然后给你的智能体这条指令：
+🚀 通用智能体使用时，先克隆或下载这个仓库，再要求智能体阅读 `AGENTS.md` 和 `SKILL.md`，并只加载与当前论文任务相关的参考文件。
 
 ```text
-Read AGENTS.md and SKILL.md in this repository. Use the top-journal-manuscript skill to evaluate my manuscript task. Load only the relevant reference file before answering.
+阅读本仓库的 AGENTS.md 和 SKILL.md。使用 top-journal-manuscript 技能评估我的论文任务。回答前只加载相关参考文件。
 ```
 
-💡 示例：
+💡 典型诊断提示会要求技能评估论文想法是否有顶刊潜力，并返回中心主张、创新类型、最弱证据、可能审稿反对意见和最高杠杆的下一步动作。
 
 ```text
-Use the top-journal-manuscript skill to assess whether this paper 想法 has top-journal potential. Return the central claim, 创新类型, weakest evidence, likely reviewer objection, and highest-leverage next move.
+使用 top-journal-manuscript 技能评估这个论文想法是否有顶刊潜力。请返回中心主张、创新类型、最弱证据、可能审稿反对意见和最高杠杆的下一步动作。
 ```
 
-### 🚀 OpenAI 和 Codex 兼容安装方式
+## OpenAI/Codex 兼容安装
 
-💡 Windows PowerShell：
+🪟 在 Windows PowerShell 中，可以把仓库克隆到本地技能目录。
 
 ```powershell
 git clone https://github.com/HZ-KMNO/top-journal-manuscript-skill "$env:USERPROFILE\.codex\skills\top-journal-manuscript"
 ```
 
-💡 macOS 或 Linux：
+💻 在 macOS 或 Linux 中，可以把仓库克隆到本地技能目录。
 
 ```bash
 git clone https://github.com/HZ-KMNO/top-journal-manuscript-skill ~/.codex/skills/top-journal-manuscript
 ```
 
-💡 如果你使用自定义技能目录，把仓库放到：
+📦 如果你使用自定义技能目录，请把仓库放到 `$SKILL_HOME/top-journal-manuscript`。
 
 ```text
 $SKILL_HOME/top-journal-manuscript
 ```
 
-💡 对于 Codex 风格系统，通常是：
+🧰 对于 Codex 风格系统，常见路径是 `$CODEX_HOME/skills/top-journal-manuscript`。
 
 ```text
 $CODEX_HOME/skills/top-journal-manuscript
 ```
 
-## 💬 示例提示词
+## 示例提示
+
+🧪 用这个提示严格评估一个论文想法是否适合广义顶级期刊。
 
 ```text
-Use $top-journal-manuscript to evaluate this 想法 for a broad top journal. Be strict about evidence and novelty.
+使用 $top-journal-manuscript 严格评估这个想法是否适合广义顶级期刊，重点检查证据和创新性。
 ```
+
+✍️ 用这个提示在诊断中心主张和证据缺口后，重写一段不过度主张的摘要。
 
 ```text
-Use the top-journal-manuscript skill to rewrite this abstract without 过度声称ing. First diagnose the central claim and evidence gap.
+使用 top-journal-manuscript 技能重写这段摘要，不要过度主张。请先诊断中心主张和证据缺口。
 ```
+
+🧾 用这个提示从结果部分建立主张-证据矩阵。
 
 ```text
-Use this skill to build a 论断证据矩阵 from my Results section.
+使用这个技能，从我的结果部分建立主张-证据矩阵。
 ```
+
+🎨 用这个提示审查图和图注是否具备顶刊可读性。
 
 ```text
-Use this skill to audit my figures and captions for top-journal readability.
+使用这个技能，审查我的图和图注是否具备顶刊可读性。
 ```
+
+📝 用这个提示起草审稿回复策略，并为编辑准确重述正面审稿信号。
 
 ```text
-Use this skill to draft a response strategy for these 审稿意见. Repeat positive reviewer signals accurately for the editor.
+使用这个技能，为这些审稿意见起草回复策略，并为编辑准确复述正面审稿信号。
 ```
+
+📚 用这个提示从一组论文训练顶刊判断力，分类创新类型和接收理由。
 
 ```text
-Use this skill to train my top-journal taste from these 30 papers. Classify their 创新类型es and acceptance rationale.
+使用这个技能，根据这三十篇论文训练我的顶刊判断力，并分类它们的创新类型和接收理由。
 ```
 
-## 🔁 核心工作流
+## 核心工作流
 
-### 📌 1. 顶刊潜力诊断
-
-💡 输出格式：
+🧭 顶刊准备度诊断会返回中心主张、创新类型、目标期刊适配度、最佳证据、最弱证据、可能编辑问题、可能审稿反对意见、准备度等级和最高杠杆下一步。
 
 ```text
-Central claim:
-Novelty class:
-Target-journal fit:
-Best evidence:
-Weakest evidence:
-Likely editor question:
-Likely reviewer objection:
-Top-journal readiness:
-Highest-leverage next move:
+中心主张:
+创新类型:
+目标期刊适配度:
+最佳证据:
+最弱证据:
+可能编辑问题:
+可能审稿反对意见:
+顶刊准备度:
+最高杠杆下一步:
 ```
 
-### 📌 2. Hypothesis-Driven Story
-
-💡 默认论文弧线：
+🧠 假设驱动故事使用默认论文主线，避免论文稿变成按时间顺序排列的实验清单。
 
 ```text
-Anomaly or gap -> hypothesis -> decisive test -> mechanism -> implication -> limitation
+异常现象或缺口 -> 假设 -> 决定性测试 -> 机制 -> 意义 -> 限制
 ```
 
-💡 这样可以避免论文稿件变成“按时间顺序列实验”的流水账。
-
-### 📌 3. Claim-Evidence Audit
-
-💡 这个技能会把每个主要论断 都当成必须被支持、降级或删除的对象。
+🧾 主张-证据审查会把每个主要主张都当成必须被支持、收窄或移除的对象。
 
 ```text
-Claim | Evidence | Figure/Table | Strength | Missing control | Risk | Safer wording
+主张 | 证据 | 图表 | 强度 | 缺失对照 | 风险 | 更安全表述
 ```
 
-### 📌 4. Figure-First Audit
+🎨 图表优先审查会检查中心主张能否从图和图注看出、决定性面板是否突出、颜色是否克制一致、图是否拥挤，以及图注是否说明读者应该注意什么。
 
-💡 顶刊编辑往往会很快扫图。这个技能会检查：
-
-- ✅ 只看图和图注是否能看出中心论断
-- ✅ 决定性图面是否足够突出
-- ✅ 颜色是否克制且一致
-- ✅ 图是否拥挤
-- ✅ 图注是否告诉读者应该看什么
-
-### 📌 5. Reviewer Response Strategy
-
-💡 审稿意见会被分类为：
+📝 审稿回复策略会先分类审稿意见，再起草冷静、基于证据且便于编辑阅读的回复。
 
 ```text
-positive signal | technical fix | evidence request | framing concern | misunderstanding | scope challenge | fatal concern
+正面信号 | 技术性修改 | 证据请求 | 表述关切 | 误解 | 范围挑战 | 致命问题
 ```
 
-💡 然后再起草冷静、基于证据、便于编辑阅读的回复。
+## 内置脚本
 
-## 🧰 内置脚本
+🧰 这些脚本是可选辅助工具；除非你主动重定向输出，否则不会修改论文稿。
 
-💡 这些脚本是可选辅助工具，不会自动修改你的原稿，除非你主动重定向输出。
-
-### 📌 Claim-Evidence Matrix
+🧾 `claim_evidence_matrix.py` 会从文本文件创建主张-证据矩阵。
 
 ```bash
 python scripts/claim_evidence_matrix.py claims.txt
 ```
 
-💡 输入：
+📥 主张-证据脚本的输入格式是一行一个主张，并可附带证据和图表字段。
 
 ```text
-claim | evidence | figure
+主张 | 证据 | 图表
 ```
 
-### 📌 Manuscript Checklist
+📋 `manuscript_checklist.py` 会检查章节存在情况、图表提及、类似引用标记、故事信号、限制性语言和常见过度主张词。
 
 ```bash
 python scripts/manuscript_checklist.py manuscript.txt
 ```
 
-💡 用于检查 章节、图引用、类似引用的标记、故事线信号、限制性语言和常见过度声称词。
-
-### 📌 Reference Audit
+🔎 `reference_audit.py` 会标记引用占位符、过宽主张、优先权主张和引用风险模式，但不会在线验证引用。
 
 ```bash
 python scripts/reference_audit.py manuscript.txt
 ```
 
-💡 用于发现引用占位符、过宽论断、优先性论断和引用风险模式。它不会在线验证引用真实性。
+## 开发与验证
 
-## ✅ 开发与验证
-
-💡 在兼容环境中运行官方 技能验证器：
+✅ 在兼容环境中，可以对仓库路径运行官方技能验证器。
 
 ```bash
 python path/to/quick_validate.py path/to/top-journal-manuscript
 ```
 
-💡 用小输入烟测脚本：
+🧪 一个小型烟测可以把示例主张通过管道传入主张-证据脚本。
 
 ```bash
 echo "We show a mechanism | experiment and simulation with controls | Fig. 2" | python scripts/claim_evidence_matrix.py -
 ```
 
-## 🧩 设计原则
+## 设计原则
 
-- ✅ `SKILL.md` 是核心智能体操作指令。
-- ✅ `AGENTS.md` 是通用智能体 的入口。
-- ✅ `references/` 放按需加载的详细工作流。
-- ✅ `assets/` 放可复用模板和徽标。
-- ✅ `scripts/` 放确定性检查脚本。
-- ✅ `agents/openai.yaml` 是可选的 OpenAI 和 Codex 界面元数据。
+🧠 `SKILL.md` 是核心智能体操作指令。
 
-## 📜 许可证
+🤖 `AGENTS.md` 是通用智能体的入口。
 
-💡 麻省理工许可证。见 [LICENSE](LICENSE)。
+📚 `references/` 包含按需加载的详细工作流。
+
+🧩 `assets/` 包含可复用模板和技能徽标。
+
+🛠️ `scripts/` 包含确定性检查脚本。
+
+🧬 `agents/openai.yaml` 是可选 OpenAI/Codex 界面元数据。
+
+## 许可证
+
+📄 本项目使用 MIT License，详见 [LICENSE](LICENSE)。
